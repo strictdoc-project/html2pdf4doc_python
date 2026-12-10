@@ -486,8 +486,11 @@ def get_pdf_from_html(
     page_count: int = 0
     try:
         while True:
-            logs = driver.get_log("browser")  # type: ignore[no-untyped-call,unused-ignore]
-            for entry_ in logs:
+            # Each get_log() call returns only the messages that arrived after
+            # the previous call. Keep all messages for the checks below.
+            new_logs = driver.get_log("browser")  # type: ignore[no-untyped-call,unused-ignore]
+            logs.extend(new_logs)
+            for entry_ in new_logs:
                 if "[HTML2PDF4DOC] Total time:" in entry_["message"]:
                     print("success: HTML2PDF4Doc completed its job.")  # noqa: T201
 
