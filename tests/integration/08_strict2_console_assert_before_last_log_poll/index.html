@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="">
+
+<head>
+  <meta charset="utf-8">
+  <title>Test page</title>
+  <script>
+    console.assert(false, "Deliberate assertion failure before the layout");
+  </script>
+  <script
+    data-init="manual"
+    src="../../../html2pdf4doc/html2pdf4doc_js/html2pdf4doc.min.js"
+  ></script>
+  <script>
+    // The layout starts 1 second after the window "load" event. As a result,
+    // html2pdf4doc reads the failed assertion in an earlier log poll than
+    // the "Total time" message.
+    HTML2PDF4DOC.init({
+      renderReady: function () {
+        return new Promise(function (resolve) {
+          setTimeout(resolve, 1000);
+        });
+      },
+    });
+  </script>
+  <link rel="stylesheet" href="../../../tests/integration/main.css">
+</head>
+
+<body>
+  <div html2pdf4doc>
+    <p>Hello world!</p>
+  </div>
+</body>
+
+</html>

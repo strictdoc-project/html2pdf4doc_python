@@ -1,0 +1,4 @@
+RUN: %expect_exit 1 %html2pdf print --strict2 %S/index.html %S/Output/index.pdf 2>&1 | filecheck %s
+
+CHECK: RuntimeError: html2pdf4doc: Something went wrong: Detected console error/warning messages:
+CHECK-NEXT: [{'level': 'SEVERE', {{.*}}Deliberate assertion failure before the layout
