@@ -11,7 +11,7 @@ twine
 mypy>=2.4.1
 # A new ruff release can add lint rules that fail the CI on main and on
 # every PR. The exact version makes ruff updates arrive as Dependabot PRs.
-ruff==0.17.6
+ruff==0.17.7
 
 #
 # Unit tests
