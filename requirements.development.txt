@@ -8,10 +8,10 @@ twine
 #
 # Lint
 #
-mypy>=2.4.1
+mypy>=2.5.0
 # A new ruff release can add lint rules that fail the CI on main and on
 # every PR. The exact version makes ruff updates arrive as Dependabot PRs.
-ruff==0.17.6
+ruff==0.17.8
 
 #
 # Unit tests
@@ -28,5 +28,5 @@ filecheck<1.0
 #
 # Fuzz tests
 #
-faker>=40.69.0
+faker>=40.83.0
 lxml>=6.2.1
